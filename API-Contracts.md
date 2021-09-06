@@ -20,6 +20,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
+    "payment_intent_id": "pi_jdfjhsa98fdojksdf",
     "client_secret": "djhSAKJh32893ndfjs..."
 }
 ```
@@ -40,4 +41,34 @@ If failure with Stripe:
 ```
 HTTP/1.1 500 Internal Server Error
 ... Not Defined ...
+```
+
+## `GET /balance`
+
+```
+GET /balance HTTP/1.1
+```
+
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+    "current_balance": 1238.42
+}
+```
+
+## `POST /payment/confirm`
+
+```
+POST /payment/confirm HTTP/1.1
+Content-Type: application/json
+
+{
+    "payment_intent_id": "pi_jdfjhsa98fdojksdf"
+}
+```
+
+```
+HTTP/1.1 204 No Content
 ```
